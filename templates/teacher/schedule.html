@@ -1,0 +1,109 @@
+{% extends "layouts/base_teacher.html" %}
+
+{% block content %}
+    <!-- ==================== SCHEDULE ==================== -->
+    <div class="page" id="page-schedule">
+      <div class="page-header">
+        <h1>🗓️ Dars Jadvali</h1>
+        <p>2026-yil, 23–27 Mart haftalik jadval</p>
+      </div>
+
+      <div class="page-actions" style="margin-bottom:20px">
+        <button class="btn btn-ghost" onclick="showToast('Oldingi hafta')">← Oldingi</button>
+        <div style="flex:1;text-align:center;font-family:Syne,sans-serif;font-weight:700;font-size:15px">
+          23 – 27 Mart, 2026
+        </div>
+        <button class="btn btn-ghost" onclick="showToast('Keyingi hafta')">Keyingi →</button>
+        <button class="btn btn-primary" onclick="openModal('add-lesson-modal')">＋ Dars qo'shish</button>
+      </div>
+
+      <!-- Week overview cards -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px">
+        <div class="card" style="padding:16px;text-align:center">
+          <div style="font-size:11px;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px">Dushanba</div>
+          <div style="font-family:Syne,sans-serif;font-size:20px;font-weight:800;margin-bottom:2px">23</div>
+          <div style="font-size:11px;color:var(--accent)">3 dars</div>
+        </div>
+        <div class="card" style="padding:16px;text-align:center">
+          <div style="font-size:11px;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px">Seshanba</div>
+          <div style="font-family:Syne,sans-serif;font-size:20px;font-weight:800;margin-bottom:2px">24</div>
+          <div style="font-size:11px;color:var(--accent)">2 dars</div>
+        </div>
+        <div class="card" style="padding:16px;text-align:center">
+          <div style="font-size:11px;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px">Chorshanba</div>
+          <div style="font-family:Syne,sans-serif;font-size:20px;font-weight:800;margin-bottom:2px">25</div>
+          <div style="font-size:11px;color:var(--accent3)">4 dars</div>
+        </div>
+        <div class="card" style="padding:16px;text-align:center">
+          <div style="font-size:11px;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px">Payshanba</div>
+          <div style="font-family:Syne,sans-serif;font-size:20px;font-weight:800;margin-bottom:2px">26</div>
+          <div style="font-size:11px;color:var(--accent)">3 dars</div>
+        </div>
+        <div class="card" style="padding:16px;text-align:center;border-color:rgba(91,106,240,0.3);background:rgba(91,106,240,0.05)">
+          <div style="font-size:11px;color:var(--accent);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px">Juma</div>
+          <div style="font-family:Syne,sans-serif;font-size:20px;font-weight:800;margin-bottom:2px;color:var(--accent)">27</div>
+          <div style="font-size:11px;color:var(--accent3)">4 dars ✓ Bugun</div>
+        </div>
+      </div>
+
+      <!-- TIMETABLE -->
+      <div class="card">
+        <div class="card-header">
+          <span>⏱️</span>
+          <span class="card-title">Haftalik vaqt jadvali</span>
+        </div>
+        <div style="overflow-x:auto">
+          <div class="schedule-grid" style="min-width:700px">
+            <!-- Headers -->
+            <div class="sg-header sg-cell" style="font-size:10px;color:var(--text3)">Vaqt</div>
+            <div class="sg-header sg-cell">Dushanba</div>
+            <div class="sg-header sg-cell">Seshanba</div>
+            <div class="sg-header sg-cell">Chorshanba</div>
+            <div class="sg-header sg-cell">Payshanba</div>
+            <div class="sg-header sg-cell" style="color:var(--accent)">Juma ★</div>
+
+            <!-- Row 09:00 -->
+            <div class="sg-cell sg-time">09:00</div>
+            <div class="sg-cell"><div class="sg-lesson lesson-blue"><div class="lesson-subj">Python</div><div class="lesson-room">301-xona</div></div></div>
+            <div class="sg-cell"></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-blue"><div class="lesson-subj">Python</div><div class="lesson-room">301-xona</div></div></div>
+            <div class="sg-cell"></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-blue"><div class="lesson-subj">Python</div><div class="lesson-room">301-xona</div></div></div>
+
+            <!-- Row 11:00 -->
+            <div class="sg-cell sg-time">11:00</div>
+            <div class="sg-cell"></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-green"><div class="lesson-subj">Web Dizayn</div><div class="lesson-room">Onlayn</div></div></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-green"><div class="lesson-subj">Web Dizayn</div><div class="lesson-room">Onlayn</div></div></div>
+            <div class="sg-cell"></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-green"><div class="lesson-subj">Web Dizayn</div><div class="lesson-room">Onlayn</div></div></div>
+
+            <!-- Row 13:00 -->
+            <div class="sg-cell sg-time">13:00</div>
+            <div class="sg-cell"><div class="sg-lesson lesson-purple"><div class="lesson-subj">Data Tahlili</div><div class="lesson-room">205-xona</div></div></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-purple"><div class="lesson-subj">Data Tahlili</div><div class="lesson-room">205-xona</div></div></div>
+            <div class="sg-cell"></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-purple"><div class="lesson-subj">Data Tahlili</div><div class="lesson-room">205-xona</div></div></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-purple"><div class="lesson-subj">Data Tahlili</div><div class="lesson-room">205-xona</div></div></div>
+
+            <!-- Row 15:00 -->
+            <div class="sg-cell sg-time">15:00</div>
+            <div class="sg-cell"></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-yellow"><div class="lesson-subj">Mobile Dev</div><div class="lesson-room">Lab-1</div></div></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-yellow"><div class="lesson-subj">Mobile Dev</div><div class="lesson-room">Lab-1</div></div></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-yellow"><div class="lesson-subj">Mobile Dev</div><div class="lesson-room">Lab-1</div></div></div>
+            <div class="sg-cell"></div>
+
+            <!-- Row 17:00 -->
+            <div class="sg-cell sg-time">17:00</div>
+            <div class="sg-cell"></div>
+            <div class="sg-cell"></div>
+            <div class="sg-cell"></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-green" style="border-color:#f59e0b;background:rgba(245,158,11,0.1);color:var(--accent4)"><div class="lesson-subj">Konsultatsiya</div><div class="lesson-room">Ofis</div></div></div>
+            <div class="sg-cell"><div class="sg-lesson lesson-green" style="border-color:#f59e0b;background:rgba(245,158,11,0.1);color:var(--accent4)"><div class="lesson-subj">Konsultatsiya</div><div class="lesson-room">Ofis</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+{% endblock %}

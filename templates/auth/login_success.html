@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signed in</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+        }
+        .card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.08);
+            width: 100%;
+            max-width: 360px;
+        }
+        h1 { margin: 0 0 1rem; font-size: 1.5rem; color: #1e293b; }
+        p { margin: 0; color: #475569; }
+        .user { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; font-size: .9rem; color: #64748b; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>You’re signed in</h1>
+        <p>Welcome, {{ user.first_name|default:user.account_unique_id|default:user.phone|default:"User" }}.</p>
+        <div class="user">
+            Role: {{ user.get_role_display }}.
+            {% if user.account_unique_id %}ID: {{ user.account_unique_id }}.{% endif %}
+        </div>
+        <p style="margin-top: 1rem;"><a href="/admin/">Admin</a></p>
+    </div>
+</body>
+</html>

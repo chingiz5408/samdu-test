@@ -1,0 +1,122 @@
+{% extends "layouts/base_teacher.html" %}
+
+{% block content %}
+
+    <!-- ==================== COURSES ==================== -->
+    <div class="page" id="page-courses">
+      <div class="page-header">
+        <h1>📖 Testlarim</h1>
+        <p>Barcha testlaringizni boshqaring va yangi test yarating</p>
+      </div>
+      <div class="page-actions">
+        <div class="search-bar">
+          <span style="color:var(--text3)">🔍</span>
+          <input type="text" placeholder="Test nomini qidiring..." id="searchTest" onkeyup="searchTest()">
+        </div>
+        <button class="btn btn-ghost" onclick="openModal('add-test-modal')">＋ Test yaratish</button>
+      </div>
+
+      <div class="courses-grid">
+        {% for item in tests %}
+        <!-- onclick="showToast('Python kursi tafsilotlari')" -->
+        <div class="course-card">
+          <a href="{% url 'test_app:test_detail' item.id %}">
+            <div class="course-banner" style="background:linear-gradient(135deg,#1a1f4e,#2d3561)">
+              {% if item.course.thumbnail %}
+                <img src="{{ item.course.thumbnail.url }}" style="width: 100%;" alt="{{ item.title }}">
+            {% else %}
+                🐍
+            {% endif %}
+            </div>
+          </a>
+          <div class="course-body">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                
+              {% if item.is_active %}
+                <a href="{% url 'test_app:deactivate_test' item.id %}">
+                  <span class="badge badge-red">Deactivate</span>
+                </a>
+                <span class="text-xs text-muted">Davomiyligi: {{ item.umumiy_vaqt}}min</span>
+                <span class="text-xs text-muted">ID: {{item.idintifire}}</span>
+              {% else %}
+                <a href="{% url 'test_app:activate_test' item.id %}">
+                  <span class="badge badge-green">Activate</span>
+                </a>
+              {% endif %}
+              <span class="text-xs text-muted">{{item.question_count }} ta savol</span>
+            </div>
+            <div class="course-card-name">{{ item.title }}</div>
+            <div class="course-card-desc">{{ item.description }}</div>
+            <div class="prog-bar mb-16"><div class="prog-fill" style="width:72%"></div></div>
+            <div class="course-card-footer">
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)">
+                
+                
+                  {% if item.is_active %}
+                  <a href="{% url 'test_app:start_test' item.id %}" class="btn btn-primary btn-sm">
+                    Boshlash
+                  </a>
+                  {% else %}
+                  <span class="text-xs text-muted">Davomiyligi: {{item.duration_minutes}}s</span>
+                  {% endif %}
+                
+              </div>
+              <div style="display:flex;gap:6px">
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-ghost btn-sm" 
+                          value="{{student.student.id}}" 
+                          onclick="openFeedbackModal(this)">
+                    Export
+                  </button>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-ghost btn-sm" 
+                          data-id="{{ item.id }}" 
+                          onclick="openFeedbackModal(this)">
+                    Import
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <h3>Testlar hali mavjud emas</h3>
+        {% endfor %}
+      </div>
+    </div>
+
+   <script>
+function searchTest() {
+  let input = document.getElementById("searchTest");
+  let filter = input.value.toLowerCase();
+  let cards = document.querySelectorAll(".course-card");
+  let noTestMsg = document.getElementById("noTest");
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    let title = card.querySelector(".course-card-name").innerText.toLowerCase();
+    let desc = card.querySelector(".course-card-desc").innerText.toLowerCase();
+    if (title.includes(filter) || desc.includes(filter)) {
+      card.style.display = "block";
+      visibleCount++;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  if (!noTestMsg) {
+    let msg = document.createElement("p");
+    msg.id = "noTest";
+    msg.style.textAlign = "center";
+    msg.style.color = "gray";
+    msg.style.marginTop = "20px";
+    msg.innerText = "Hech qanday test topilmadi";
+    document.querySelector(".courses-grid").appendChild(msg);
+  } else {
+    noTestMsg.style.display = visibleCount === 0 ? "block" : "none";
+  }
+}
+</script>
+
+{% endblock %}

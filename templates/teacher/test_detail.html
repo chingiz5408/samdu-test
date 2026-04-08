@@ -1,0 +1,118 @@
+{% extends "layouts/base_teacher.html" %}
+
+{% block content %}
+<div class="page">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <div>
+      <h1>{{ test.title }}</h1>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <div>Davomiyligi: {{ test.duration_minutes }} daqiqa</div>
+      <div>
+        Holati:
+        {% if test.is_active %}
+          <span class="badge badge-green">Active</span>
+        {% else %}
+          <span class="badge badge-red">Inactive</span>
+        {% endif %}
+      </div>
+      <div>Savollar soni: {{ questions|length }}</div>
+    </div>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <a href="{% url 'accaunt:testlar' %}" class="btn btn-ghost">
+      ← Orqaga
+    </a>
+  </div>
+
+  <!-- SEARCH INPUT -->
+  <div class="search-bar mb-16">
+          <span style="color:var(--text3)">🔍</span>
+          <input type="text" placeholder="Savol yoki javobdan qidirish..." id="searchInput" onkeyup="searchTable()">
+        </div>
+
+
+
+  <!-- QUESTIONS TABLE -->
+  <div class="card">
+    <div class="table-wrap">
+      <table id="questionsTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Savol</th>
+            <th>A</th>
+            <th>B</th>
+            <th>C</th>
+            <th>D</th>
+            <th>To‘g‘ri javob</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for question in questions %}
+          
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>
+                <a href="{% url 'test_app:question_detail' question.id %}" style="text-decoration:none;color:inherit;">
+                  {{ question.text|title }}
+                </a>
+              </td>
+              <td>{{ question.option_a|title }}</td>
+              <td>{{ question.option_b|title }}</td>
+              <td>{{ question.option_c|title }}</td>
+              <td>{{ question.option_d|title }}</td>
+              <td>
+                <span class="badge badge-blue">
+                  {{ question.correct_answer|title }}
+                </span>
+              </td>
+              <td>
+                <a href="{% url 'test_app:delete_question' question.id %}" class="btn btn-ghost btn-sm">
+                  Delete
+                </a>
+              </td>
+            </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" style="text-align:center;color:gray;">
+              Savollar mavjud emas
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p id="noResult" style="display:none;text-align:center;color:gray;margin-top:10px;">
+  Hech narsa topilmadi
+</p>
+  </div>
+</div>
+
+<!-- SEARCH SCRIPT -->
+<script>
+function searchTable() {
+  let input = document.getElementById("searchInput");
+  let filter = input.value.toLowerCase();
+  let table = document.getElementById("questionsTable");
+  let tr = table.getElementsByTagName("tr");
+  let visibleCount = 0;
+
+  for (let i = 1; i < tr.length; i++) {
+    let rowText = tr[i].innerText.toLowerCase();
+
+    if (rowText.includes(filter)) {
+      tr[i].style.display = "";
+      visibleCount++;
+    } else {
+      tr[i].style.display = "none";
+    }
+  }
+
+  document.getElementById("noResult").style.display =
+    visibleCount === 0 ? "block" : "none";
+}
+</script>
+
+{% endblock %}

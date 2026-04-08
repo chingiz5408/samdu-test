@@ -1,0 +1,117 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<h1 style="text-align: center; margin-bottom: 20px;">Test nomi - {{ test.title }}</h1>
+
+<style>
+    /* Umumiy fon va konteyner */
+    .table-container {
+        background-color: #0f172a; /* To'q ko'k/qora fon */
+        color: #e2e8f0;
+        padding: 20px;
+        border-radius: 12px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Jadval stili */
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    /* Sarlavha (Header) */
+    .custom-table th {
+        text-align: left;
+        padding: 15px;
+        border-bottom: 1px solid #1e293b;
+        color: #94a3b8; /* Kulrang matn */
+        font-size: 14px;
+        text-transform: capitalize;
+    }
+
+    /* Qatorlar (Rows) */
+    .custom-table td {
+        padding: 15px;
+        border-bottom: 1px solid #1e293b;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    /* Qator ustiga kelganda rang o'zgarishi */
+    .custom-table tr:hover {
+        background-color: #1e293b;
+    }
+
+    /* Toggle Switch (Is active ustuni uchun) */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 20px;
+    }
+
+    .switch input { display: none; }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: #334155;
+        transition: .4s;
+        border-radius: 34px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 14px; width: 14px;
+        left: 3px; bottom: 3px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+    input:checked + .slider { background-color: #22c55e; } /* Yashil rang */
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Checkbox stili */
+    input[type="checkbox"] {
+        accent-color: #3b82f6;
+    }
+</style>
+
+<div class="table-container">
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th><input type="checkbox"></th>
+                <th>ID</th>
+                <th>Savol</th>
+                <th>A</th>
+                <th>B</th>
+                <th>C</th>
+                <th>D</th>
+                <th>Correct answer</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for q in questions %}
+            <tr>
+                <td><input type="checkbox"></td>
+                <td>{{ q.id|default:forloop.counter }}</td>
+                <td>{{ q.text|title}}</td>
+                <td style="color: #cbd5e1;">{{ q.option_a|lower}}</td>
+                <td style="color: #cbd5e1;">{{ q.option_b}}</td>
+                <td style="color: #cbd5e1;">{{ q.option_c}}</td>
+                <td style="color: #cbd5e1;">{{ q.option_d}}</td>
+                <td style="color: #cbd5e1; background-color: #22c55e;">{{ q.correct_answer}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "layouts/base_taecher" %}
+{% block content %}
+    <!-- ==================== SETTINGS ==================== -->
+    <div class="page" id="page-settings">
+      <div class="page-header">
+        <h1>⚙️ Sozlamalar</h1>
+        <p>Tizim parametrlarini boshqaring</p>
+      </div>
+      <div style="max-width:600px">
+        <div class="card mb-16">
+          <div class="card-header"><span>🔔</span><span class="card-title">Bildirishnomalar</span></div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:18px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><div style="font-size:14px;font-weight:500">Email bildirishnomalar</div><div style="font-size:12px;color:var(--text2)">Yangi topshiriqlar uchun</div></div>
+                <div class="toggle active" onclick="toggleSwitch(this)"></div>
+              </div>
+              <div class="divider" style="margin:0"></div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><div style="font-size:14px;font-weight:500">Push bildirishnomalar</div><div style="font-size:12px;color:var(--text2)">Real vaqtda xabardorlik</div></div>
+                <div class="toggle" onclick="toggleSwitch(this)"></div>
+              </div>
+              <div class="divider" style="margin:0"></div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><div style="font-size:14px;font-weight:500">Haftalik hisobot</div><div style="font-size:12px;color:var(--text2)">Dushanba kuni yuboriladi</div></div>
+                <div class="toggle active" onclick="toggleSwitch(this)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card mb-16">
+          <div class="card-header"><span>🌐</span><span class="card-title">Til va mintaqa</span></div>
+          <div class="card-body">
+            <div class="form-group">
+              <label class="form-label">Interfeys tili</label>
+              <select class="form-input form-select"><option>O'zbekcha</option><option>Русский</option><option>English</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Vaqt mintaqasi</label>
+              <select class="form-input form-select"><option>UTC+5 (Toshkent)</option><option>UTC+0 (London)</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span>🎨</span><span class="card-title">Ko'rinish</span></div>
+          <div class="card-body">
+            <div class="form-group">
+              <label class="form-label">Mavzu</label>
+              <select class="form-input form-select"><option>Qorong'u (Dark)</option><option>Yorug' (Light)</option><option>Tizim standart</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Asosiy rang</label>
+              <div style="display:flex;gap:10px;margin-top:8px">
+                <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#5b6af0,#8b5cf6);cursor:pointer;box-shadow:0 0 0 3px rgba(91,106,240,0.4)" onclick="showToast('Indigo rang tanlandi')"></div>
+                <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#06d6a0,#00b894);cursor:pointer" onclick="showToast('Yashil rang tanlandi')"></div>
+                <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#e67e22);cursor:pointer" onclick="showToast('To\'q sariq rang tanlandi')"></div>
+                <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ef4444,#c0392b);cursor:pointer" onclick="showToast('Qizil rang tanlandi')"></div>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="showToast('Sozlamalar saqlandi ✓')">Saqlash</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+{% endblock %}

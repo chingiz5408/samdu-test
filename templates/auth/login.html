@@ -1,0 +1,113 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - NAVI LMS</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-card glass-card">
+        <!-- Logo & Branding -->
+        <div class="login-logo">
+          <h1>NAVI</h1>
+          <p>Your Learning Journey Starts Here</p>
+        </div>
+
+        <!-- Login Form -->
+        <form method="post" action="{% url 'teacher_auth:login' %}" id="loginForm" class="login-form">
+          {% csrf_token %}
+
+          {% if error %}
+          <div class="form-error" style="text-align: center; margin-bottom: 1rem; padding: 0.75rem; background: rgba(239, 68, 68, 0.1); border-radius: var(--radius-md);">
+            {{ error }}
+          </div>
+          {% endif %}
+
+          <!-- Identifier Input (Phone or Student ID) -->
+          <div class="form-group">
+            <label for="identifier" class="form-label">Phone Number or Student ID</label>
+            <input
+              type="text"
+              id="identifier"
+              name="identifier"
+              class="form-input{% if error %} error{% endif %}"
+              placeholder="Enter phone or 7-digit student ID"
+              autocomplete="username"
+              value="{{ identifier|default:'' }}"
+              required
+            />
+            <small style="color: var(--text-secondary); font-size: 0.75rem; margin-top: 0.25rem; display: block;">
+              Students: Enter your 7-digit ID. Staff: Enter your phone number.
+            </small>
+          </div>
+
+          <!-- Password Input -->
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-input{% if error %} error{% endif %}"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Sign In
+          </button>
+
+          <!-- Forgot Password Link -->
+          <div class="login-footer mt-2 text-center">
+            <a href="#">Forgot your password?</a>
+          </div>
+        </form>
+
+        <!-- Divider -->
+        <div class="divider">
+          <span>or</span>
+        </div>
+
+        <!-- Social Login (Placeholder) -->
+        <button
+          type="button"
+          class="btn btn-secondary"
+          style="width: 100%"
+          disabled
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M19.8 10.2273C19.8 9.51819 19.7364 8.83637 19.6182 8.18182H10V12.05H15.4818C15.2273 13.3 14.5091 14.3591 13.4364 15.0682V17.5773H16.7364C18.7091 15.8364 19.8 13.2727 19.8 10.2273Z"
+              fill="#4285F4"
+            />
+            <path
+              d="M10 20C12.7 20 14.9636 19.1045 16.7364 17.5773L13.4364 15.0682C12.5182 15.6682 11.3455 16.0227 10 16.0227C7.39545 16.0227 5.19091 14.2636 4.40455 11.9H0.995453V14.4909C2.75909 17.9591 6.11364 20 10 20Z"
+              fill="#34A853"
+            />
+            <path
+              d="M4.40455 11.9C4.18182 11.3 4.05455 10.6591 4.05455 10C4.05455 9.34091 4.18182 8.7 4.40455 8.1V5.50909H0.995453C0.354545 6.77273 0 8.19545 0 10C0 11.8045 0.354545 13.2273 0.995453 14.4909L4.40455 11.9Z"
+              fill="#FBBC04"
+            />
+            <path
+              d="M10 3.97727C11.4682 3.97727 12.7864 4.48182 13.8227 5.47273L16.6909 2.60455C14.9591 0.990909 12.6955 0 10 0C6.11364 0 2.75909 2.04091 0.995453 5.50909L4.40455 8.1C5.19091 5.73636 7.39545 3.97727 10 3.97727Z"
+              fill="#EA4335"
+            />
+          </svg>
+          Continue with Google (Coming Soon)
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

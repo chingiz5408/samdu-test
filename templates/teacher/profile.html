@@ -1,0 +1,161 @@
+{% extends "layouts/base_taecher" %}
+
+{% block content %}
+
+    <!-- ==================== PROFILE ==================== -->
+    <div class="page" id="page-profile">
+      <div class="page-header">
+        <h1>👤 Profil</h1>
+        <p>Shaxsiy ma'lumotlaringizni boshqaring</p>
+      </div>
+
+      {% if messages %}
+        <div class="messages-container" style="margin-bottom: 20px;">
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}" style="padding: 12px 20px; margin-bottom: 10px; border-radius: 8px; background: rgba(var(--accent-rgb), 0.1); border: 1px solid var(--accent); color: var(--text);">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="profile-grid">
+        <div class="profile-main-col">
+          <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="profile-hero mb-24">
+              <div class="profile-hero-inner">
+                <div class="profile-big-av" style="overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--surface2);">
+                  {% if user.profile_image %}
+                    <img src="{{ user.profile_image.url }}" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;">
+                  {% else %}
+                    <span style="font-size: 32px; font-weight: 800; color: var(--accent);">{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}</span>
+                  {% endif %}
+                </div>
+                <div class="profile-details">
+                  <h2>{{ user.get_full_name|default:user.username }}</h2>
+                  <p>📍 {{ user.location|default:"Manzil kiritilmagan" }} · {{ user.email }}</p>
+                  <div class="profile-tags">
+                    <span class="badge badge-blue">{{ user.subject.name|default:"Fan tanlanmagan" }}</span>
+                    <span class="badge badge-green">Ustoz</span>
+                  </div>
+                </div>
+                <div style="margin-left:auto">
+                  <button type="submit" name="update_profile" class="btn btn-primary">💾 Saqlash</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><span>👤</span><span class="card-title">Shaxsiy ma'lumotlar</span></div>
+              <div class="card-body">
+                <div class="profile-form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                  <div class="form-group">
+                    <label class="form-label">Ism</label>
+                    {{ profile_form.first_name }}
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Familiya</label>
+                    {{ profile_form.last_name }}
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  {{ profile_form.email }}
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Telefon</label>
+                  {{ profile_form.phone_number }}
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Manzil</label>
+                  {{ profile_form.location }}
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Fan</label>
+                  {{ profile_form.subject }}
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Bio</label>
+                  {{ profile_form.bio }}
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Profil rasmi</label>
+                  {{ profile_form.profile_image }}
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="profile-side-col">
+          <div class="card mb-16">
+            <div class="card-header"><span>🔐</span><span class="card-title">Xavfsizlik</span></div>
+            <div class="card-body">
+              <form method="POST">
+                {% csrf_token %}
+                {% for field in password_form %}
+                  <div class="form-group">
+                    <label class="form-label">{{ field.label }}</label>
+                    <input type="password" name="{{ field.html_name }}" class="form-input" placeholder="••••••••">
+                    {% if field.errors %}
+                      <small style="color: #ff4d4d; font-size: 11px;">{{ field.errors.0 }}</small>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+                <button type="submit" name="update_password" class="btn btn-primary full-width">Parolni yangilash</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><span>📊</span><span class="card-title">Ko'rsatkichlar</span></div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div style="text-align:center;padding:16px;background:var(--surface2);border-radius:10px">
+                  <div style="font-family:Syne,sans-serif;font-size:24px;font-weight:800;color:var(--accent)">{{ test_count }}</div>
+                  <div style="font-size:12px;color:var(--text2)">Testlar</div>
+                </div>
+                <div style="text-align:center;padding:16px;background:var(--surface2);border-radius:10px">
+                  <div style="font-family:Syne,sans-serif;font-size:24px;font-weight:800;color:var(--accent3)">-</div>
+                  <div style="font-size:12px;color:var(--text2)">O'quvchilar</div>
+                </div>
+                <div style="text-align:center;padding:16px;background:var(--surface2);border-radius:10px">
+                  <div style="font-family:Syne,sans-serif;font-size:24px;font-weight:800;color:var(--accent2)">-</div>
+                  <div style="font-size:12px;color:var(--text2)">Reyting</div>
+                </div>
+                <div style="text-align:center;padding:16px;background:var(--surface2);border-radius:10px">
+                  <div style="font-family:Syne,sans-serif;font-size:24px;font-weight:800;color:var(--accent4)">-</div>
+                  <div style="font-size:12px;color:var(--text2)">Muvaffaqiyat</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .profile-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 24px;
+      }
+      .mb-24 { margin-bottom: 24px; }
+      .mb-16 { margin-bottom: 16px; }
+      .full-width { width: 100%; }
+      @media (max-width: 992px) {
+        .profile-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+{% endblock %}

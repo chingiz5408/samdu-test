@@ -1,0 +1,200 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SamDu - Test </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/teacher.css' %}" />
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">📚</div>
+      <div class="logo-text">Teacher</div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-section">
+        <div class="nav-label">Asosiy</div>
+        <a href="{% url 'accaunt:dashboard' %}">
+          <button class="nav-item">
+            <span class="nav-icon">🏠</span> Bosh sahifa
+          </button>
+        </a>
+        <a href="{% url 'accaunt:testlar' %}">
+          <button class="nav-item">
+            <span class="nav-icon">📖</span> Testlarim
+            <span class="nav-badge">5</span>
+          </button>
+        </a>
+        <a href="">
+          <button class="nav-item">
+            <span class="nav-icon">👥</span> O'quvchilar
+            <span class="nav-badge green">124</span>
+          </button>
+        </a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Boshqaruv</div>
+        <button class="nav-item">
+          <span class="nav-icon">📝</span> Natijalar
+          <span class="nav-badge">12</span>
+        </button>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Hisobim</div>
+        <button class="nav-item">
+          <span class="nav-icon">👤</span> Profil
+        </button>
+        <button class="nav-item">
+          <span class="nav-icon">⚙️</span> Sozlamalar
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="teacher-card">
+        <div class="teacher-avatar">
+          {{request.user.first_name|make_list|first}}{{request.user.last_name|make_list|first}}</div>
+        <div class="teacher-info">
+          <div class="teacher-name">{{request.user.first_name}} {{request.user.last_name}}</div>
+          <!-- <div class="teacher-role">Senior O'qituvchi</div> -->
+        </div>
+        <div class="teacher-options">⋯</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-title" id="page-title">Bosh sahifa</div>
+      <div class="topbar-search">
+        <span style="color:var(--text3)">🔍</span>
+        <input type="text" placeholder="Qidirish...">
+      </div>
+      <div class="icon-btn" title="Bildirishnomalar">
+        🔔
+        <span class="notif-dot"></span>
+      </div>
+      <div class="icon-btn" title="Full screen">
+        <button onclick="goFullscreen()"><img src="{% static 'icons8-square-brackets-50-2.png'%}" alt=""></button>
+      </div>
+      <a href="{% url 'teacher_auth:logout'%}">
+        <div class="icon-btn" title="Yordam"><img src="{% static 'teacher/icons/icons8-logout-50.png' %}" alt="rasm topilmadi"></div>
+      </a>
+      <div class="teacher-avatar" style="cursor:pointer;flex-shrink:0" onclick="navigate('profile', null)">
+        {{request.user.first_name|make_list|first}}{{request.user.last_name|make_list|first}}</div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+      {% block content %}
+      {% endblock %}
+    </div><!-- end page-content -->
+  </main>
+
+
+  <div class="modal-overlay" id="add-test-modal" onclick="if(event.target===this)closeModal('add-test-modal')">
+    <div class="modal">
+      <form action="{% url 'test_app:create_test' %}" method="post">  
+        {% csrf_token %}
+        <div class="modal-title">📅 Test yaratish</div>
+      <div class="form-group"><label class="form-label">Test nomi</label><input class="form-input"
+          placeholder="Masalan: Python - Funksiyalar" name="title"></div>
+      <div class="form-group"><label class="form-label">Test davomi</label><input class="form-input"
+          placeholder="Masalan: 100" name="duration_seconds"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('add-test-modal')">Bekor qilish</button>
+        <button class="btn btn-primary"
+          onclick="saveModal('add-test-modal','Test yaratildi ✓')">Saqlash</button>
+      </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="importtests" onclick="if(event.target===this)closeModal('importtests')">
+    <div class="modal">
+      <div class="modal-title">Testga savollar qo'shish</div>
+
+      <form method="post" action="{% url 'test_app:import_test' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="test_id" id="modal_test_id"> 
+        <div class="form-group">
+           <div class="file-wrapper">
+            <input type="file" id="fileInput" name="file" hidden 
+       accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+            <label for="fileInput" class="file-btn">Fayl tanlash</label>
+            <span id="fileName">Hech qanday fayl tanlanmadi</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('Importtests')">Yopish</button>
+          <button type="submit" class="btn btn-primary">Yuborish</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✅</span>
+    <span id="toast-msg">Amal bajarildi</span>
+  </div>
+
+  <!-- TOGGLE STYLES -->
+  <style>
+    .toggle {
+      width: 44px;
+      height: 24px;
+      border-radius: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--text3);
+      top: 2px;
+      left: 2px;
+      transition: all 0.25s;
+    }
+
+    .toggle.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .toggle.active::after {
+      left: 22px;
+      background: #fff;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+  <script src="{% static 'js/teacher.js' %}"></script>
+  <script src="{% static 'js/ajax.js' %}"></script>
+
+</body>
+
+</html>

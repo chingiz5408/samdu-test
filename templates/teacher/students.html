@@ -1,0 +1,84 @@
+{% extends "layouts/base_teacher.html" %}
+
+{% block content %}
+<!-- ==================== STUDENTS ==================== -->
+<div class="page" id="page-students">
+  <div class="page-header">
+    <h1>👥 O'quvchilar</h1>
+    <p>{{count}} nafar o'quvchi ro'yxatda</p>
+  </div>
+  <div class="page-actions">
+    <div class="search-bar">
+      <span style="color:var(--text3)">🔍</span>
+      <input type="text" placeholder="O'quvchi qidirish..." oninput="filterStudents(this.value)">
+    </div>
+    <select class="form-input form-select" style="width:180px;padding:10px 14px">
+      <option>Barcha kurslar</option>
+      <option>Python</option>
+      <option>Web Dizayn</option>
+      <option>Data Tahlili</option>
+      <option>Mobile</option>
+    </select>
+
+  </div>
+
+  <div class="card mb-24">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>O'quvchi</th>
+            <th>Kurs</th>
+            <th>Holat</th>
+            <th>Progress</th>
+            <th>Ball</th>
+            <th>Amallar</th>
+          </tr>
+        </thead>
+        <tbody id="students-table">
+          {% for student in students %}
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="av" style="background:linear-gradient(135deg,#5b6af0,#8b5cf6)">SY</div>
+                <div>
+                  <div style="font-weight:500">{{ student.student.first_name }} {{ student.student.last_name }}</div>
+                  <div style="font-size:11px;color:var(--text2)">
+                    {% if student.student.email %}
+                    {{ student.student.email }}
+                    {% else %}
+                    email mavjud emas 
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge badge-blue">{{ student.group.name }}</span></td>
+            <td><span class="badge badge-green">Faol</span></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="prog-bar" style="width:80px">
+                  <div class="prog-fill" style="width:98%"></div>
+                </div><span style="font-size:11px;color:var(--text2)">98%</span>
+              </div>
+            </td>
+            <td><span style="font-weight:600;color:var(--accent3)">98</span></td>
+            
+            <td>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-primary" 
+                      value="{{student.student.id}}" 
+                      onclick="openFeedbackModal(this)">
+                Fikr bildirish
+              </button>
+            </div>
+          </td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

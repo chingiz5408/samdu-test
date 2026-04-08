@@ -1,0 +1,39 @@
+{% extends "layouts/base_taecher" %}
+
+{% block content %}
+    <!-- ==================== GRADES ==================== -->
+    <div class="page" id="page-grades">
+      <div class="page-header">
+        <h1>⭐ Baholar</h1>
+        <p>O'quvchilar ko'rsatkichlari va tahlil</p>
+      </div>
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:24px">
+        <div class="stat-card">
+          <div class="stat-top"><div class="stat-icon" style="background:rgba(6,214,160,0.15)">📈</div></div>
+          <div class="stat-value">87.3</div>
+          <div class="stat-label">O'rtacha ball</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><div class="stat-icon" style="background:rgba(91,106,240,0.15)">🏆</div></div>
+          <div class="stat-value">98</div>
+          <div class="stat-label">Eng yuqori ball</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><div class="stat-icon" style="background:rgba(239,68,68,0.15)">⚠️</div></div>
+          <div class="stat-value">5</div>
+          <div class="stat-label">Xavfli o'quvchilar</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span>📊</span><span class="card-title">Ball taqsimoti</span></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;gap:14px"><div style="width:80px;font-size:12px;color:var(--text2)">90–100</div><div class="prog-bar" style="flex:1;height:24px;border-radius:8px"><div class="prog-fill" style="width:35%;height:100%;border-radius:8px"></div></div><div style="width:40px;text-align:right;font-size:13px;font-weight:600">35%</div></div>
+            <div style="display:flex;align-items:center;gap:14px"><div style="width:80px;font-size:12px;color:var(--text2)">80–89</div><div class="prog-bar" style="flex:1;height:24px;border-radius:8px"><div class="prog-fill" style="width:42%;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--accent3),#00b894)"></div></div><div style="width:40px;text-align:right;font-size:13px;font-weight:600">42%</div></div>
+            <div style="display:flex;align-items:center;gap:14px"><div style="width:80px;font-size:12px;color:var(--text2)">70–79</div><div class="prog-bar" style="flex:1;height:24px;border-radius:8px"><div class="prog-fill" style="width:15%;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--accent4),#e67e22)"></div></div><div style="width:40px;text-align:right;font-size:13px;font-weight:600">15%</div></div>
+            <div style="display:flex;align-items:center;gap:14px"><div style="width:80px;font-size:12px;color:var(--text2)">60 dan past</div><div class="prog-bar" style="flex:1;height:24px;border-radius:8px"><div class="prog-fill" style="width:8%;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--danger),#c0392b)"></div></div><div style="width:40px;text-align:right;font-size:13px;font-weight:600">8%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock %}
